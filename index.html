@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#57068c">
+  <title>Trinity Dort | Biomedical Engineering</title>
+  <style>
+    :root { --purple: #57068c; --deep: #341052; --ink: #211b27; --muted: #665d6d; --line: #e8e1ed; --wash: #f8f5fa; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--deep); font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+    nav ul { display: flex; gap: 25px; margin: 0; padding: 0; list-style: none; }
+    nav a { text-decoration: none; font-size: .92rem; color: var(--muted); }
+    nav a:hover, nav a:focus-visible { color: var(--purple); }
+    .hero { padding: clamp(58px, 10vw, 112px) 0 76px; background: linear-gradient(110deg, #fff 55%, #faf7fc); }
+    .eyebrow { margin: 0 0 13px; color: var(--purple); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--deep); font-size: clamp(2.75rem, 7vw, 5.25rem); letter-spacing: -.065em; line-height: 1.02; }
+    .role { margin: 17px 0 0; font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 600; }
+    .interests { max-width: 680px; margin: 13px 0 0; color: var(--muted); font-size: 1.04rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { display: inline-block; padding: 10px 17px; border: 1px solid var(--purple); border-radius: 6px; color: var(--purple); font-size: .93rem; font-weight: 650; text-decoration: none; }
+    .button.primary { color: #fff; background: var(--purple); }
+    .button:hover { transform: translateY(-1px); }
+    section { padding: 68px 0; }
+    section:nth-of-type(even) { background: var(--wash); }
+    .section-head { margin-bottom: 26px; }
+    h2 { margin: 0; color: var(--deep); font-size: 1.8rem; letter-spacing: -.04em; }
+    .section-rule { width: 38px; height: 3px; margin-top: 11px; background: var(--purple); border-radius: 5px; }
+    .about-copy { max-width: 780px; margin: 0; color: #48414d; font-size: 1.05rem; }
+    .experience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .experience-card { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+    .experience-card h3 { margin: 0; color: var(--deep); font-size: 1.08rem; }
+    .experience-card .date { margin-bottom: 10px; }
+    .experience-card p { margin: 0; color: #514a56; font-size: .92rem; }
+    .experience-card p + p { margin-top: 8px; }
+    .highlight { margin-top: 18px; padding: 18px 20px; border-left: 3px solid var(--purple); background: #fff; color: #514a56; }
+    .highlight strong { color: var(--deep); }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { padding: 23px 21px; background: #fff; border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 8px 24px #3410520a; }
+    .card h3 { margin: 0; color: var(--deep); font-size: 1.12rem; line-height: 1.35; }
+    .date { margin: 8px 0 17px; color: var(--purple); font-size: .83rem; font-weight: 650; }
+    .card ul { margin: 0; padding-left: 18px; color: #514a56; font-size: .91rem; line-height: 1.58; }
+    .card li + li { margin-top: 11px; }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill { padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    .skill h3 { margin: 0 0 7px; color: var(--purple); font-size: .92rem; }
+    .skill p { margin: 0; color: #514a56; font-size: .94rem; }
+    .contact { padding-bottom: 74px; }
+    .contact-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 23px 25px; background: var(--wash); border: 1px solid var(--line); border-radius: 9px; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-list { display: flex; flex-wrap: wrap; gap: 9px 19px; }
+    .contact-list a { color: var(--purple); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { padding: 20px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .85rem; }
+    @media (max-width: 780px) { .experience-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) { .projects { grid-template-columns: 1fr; } .card { padding: 21px; } }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1080px); }
+      header { padding: 16px 0; }
+      nav { align-items: flex-start; flex-direction: column; gap: 10px; }
+      nav ul { flex-wrap: wrap; gap: 8px 18px; }
+      .hero { padding: 58px 0 56px; }
+      section { padding: 52px 0; }
+      .skill-groups { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top">Trinity Dort</a>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Biomedical Engineering</p>
+        <h1>Trinity Dort</h1>
+        <p class="role">Master of Science in Biomedical Engineering · NYU Tandon</p>
+        <p class="interests">Interested in biomechanics, wearable devices, sensors, and making engineering more accessible for all.</p>
+        <p class="interests">Linden, New Jersey · Expected December 2027 · 4.0 GPA</p>
+        <div class="hero-links">
+          <a class="button primary" href="#projects">Explore projects</a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><h2>About</h2><div class="section-rule"></div></div>
+        <p class="about-copy">I am from New Jersey and earned my Bachelor of Science in Biomedical Engineering from The Ohio State University in 2024. I am pursuing a Master of Science in Biomedical Engineering at NYU Tandon, with graduation expected in December 2027. My studies and experience span biomechanics, wearable sensing, rehabilitation, and biomedical research.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><h2>Research &amp; Experience</h2><div class="section-rule"></div></div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <h3>Graduate Researcher · Rizzo Labs, NYU Langone Health</h3>
+            <p class="date">May 2026 – Present · New York, NY</p>
+            <p>Analyze wearable IMU sensor data across 38 trials per participant using Python and MATLAB to evaluate gait kinematics.</p>
+            <p>Conduct motion-tracking and clinical visual assessments with 40 human participants; advise and train two undergraduate researchers.</p>
+          </article>
+          <article class="experience-card">
+            <h3>Undergraduate Researcher · McBride-Gagyi Lab, Ohio State</h3>
+            <p class="date">October 2022 – August 2024 · Columbus, OH</p>
+            <p>Investigated skeletal effects of 17α-estradiol treatment in genetically diverse male mice across aging cohorts.</p>
+            <p>Performed micro-CT scanning and 3-point bending tests; analyzed bone microarchitecture in Dragonfly.</p>
+          </article>
+          <article class="experience-card">
+            <h3>Patient Care Coordinator · Twin Boro Physical Therapy</h3>
+            <p class="date">October 2024 – December 2025 · Westfield, NJ</p>
+            <p>Supported daily clinical operations and scheduling for a multidisciplinary team of 11 physical therapists, managing 350 active patients and 150 daily visits.</p>
+          </article>
+          <article class="experience-card">
+            <h3>Student Shadow · Oregon Health and Science University</h3>
+            <p class="date">March 2025 · Portland, OR</p>
+            <p>Shadowed orthopedic surgeons and rehabilitation physicians, observing surgical procedures, implant placement, EMG, and ultrasound diagnostics.</p>
+          </article>
+        </div>
+        <div class="highlight"><strong>Research presentations:</strong> Presented work on fear of falling and physical activity in adults with blindness and low vision at the Rusk Summer Research Symposium (2026), and co-presented estradiol and bone development research at Orthopaedic Research Society meetings (2024, 2025).</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><h2>Selected Projects</h2><div class="section-rule"></div></div>
+        <div class="projects">
+          <article class="card">
+            <h3>Inertial Measurement Units Software Development</h3>
+            <p class="date">September 2026 – Present</p>
+            <ul>
+              <li>Build a real-time IM948 IMU motion-tracking and visualization system that captures 3-axis acceleration and angular velocity to detect bicep curls and count reps.</li>
+              <li>Process raw IMU data in Python to estimate sensor orientation and track arm flexion angles for automated rep counting.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Night-time Breathing Monitor</h3>
+            <p class="date">August 2023 – May 2024</p>
+            <ul>
+              <li>Developed a wearable pulse oximeter device for Congenital Central Hypoventilation Syndrome patients, integrating vibration motors, speakers, and Bluetooth modules to alert users when SpO<sub>2</sub> drops below 90%.</li>
+              <li>Engineered embedded hardware circuits using Arduino microcontrollers, pulse oximeters, vibration motors, speaker and Bluetooth modules, power supplies, and safety fuses, while serving as the primary patient and family liaison.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Modeling the SIR of Influenza Hospitalizations in Ohio</h3>
+            <p class="date">August 2023 – December 2023</p>
+            <ul>
+              <li>Modeled influenza hospitalization dynamics in MATLAB using an SIR epidemiological framework (susceptible, infectious, recovered populations).</li>
+              <li>Analyzed 2022 Ohio Department of Health flu activity reports to extract initial conditions and calculate transmission (beta) and recovery (gamma) parameters.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><h2>Technical &amp; Research Skills</h2><div class="section-rule"></div></div>
+        <div class="skill-groups">
+          <div class="skill"><h3>Laboratory &amp; Research</h3><p>Micro-CT Scanning, Mechanical Testing (Compression, Tension, Torsion, 3-Point Bending), Histology, Cell Culture, Doppler Ultrasound, EEG, ECG, EMG</p></div>
+          <div class="skill"><h3>Programming &amp; Software</h3><p>MATLAB, Python, C++, COMSOL Multiphysics, GraphPad Prism, SPSS, Raintree EMR, Soarian</p></div>
+          <div class="skill"><h3>CAD &amp; Design</h3><p>SolidWorks, AutoCAD</p></div>
+          <div class="skill"><h3>Image Processing</h3><p>ImageJ, Dragonfly (ORS)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="wrap">
+        <div class="section-head"><h2>Access &amp; Community</h2><div class="section-rule"></div></div>
+        <p class="about-copy">As a National Federation of the Blind STEM2U volunteer, I facilitated six accessible STEM lessons for blind and low-vision youth and mentored 11 students. I have also designed STEM activities for 35 third- through sixth-grade girls through EmPowering in the Community and mentored 80 students through Empower Mentoring.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head"><h2>Contact</h2><div class="section-rule"></div></div>
+        <div class="contact-panel">
+          <p>Linden, NJ 07036 <span aria-hidden="true">·</span> <a href="tel:+19089772502">(908)-977-2502</a></p>
+          <div class="contact-list">
+            <a href="mailto:tad9238@nyu.edu">tad9238@nyu.edu</a>
+            <a href="https://www.linkedin.com/in/trinity-dort">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Trinity Dort · Biomedical Engineering</div></footer>
+</body>
+</html>
